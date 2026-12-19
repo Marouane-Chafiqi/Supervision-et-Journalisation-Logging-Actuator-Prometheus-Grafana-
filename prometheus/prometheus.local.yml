@@ -1,0 +1,15 @@
+# Variante : Prometheus lance A LA MAIN (binaire telecharge) et l'application lancee avec "mvn spring-boot:run"
+#   ./prometheus --config.file=prometheus.local.yml
+# (si Prometheus tourne dans Docker mais l'app sur la machine hote : remplacer localhost par host.docker.internal)
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: 'spring-boot-app'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['localhost:8080']
