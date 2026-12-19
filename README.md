@@ -70,11 +70,8 @@ dans Grafana Alerting – *Alerting → Contact points* puis *Alert rules*.)
 Ici seuls `health, info, metrics, prometheus, loggers` sont exposés. En production : port de gestion séparé
 (`management.server.port`), Spring Security sur `/actuator/**`, ou accès restreint au réseau interne.
 
-## Différences avec l’énoncé (et pourquoi)
-- **Étape 4 manquante dans l’énoncé** : ajout de **métriques personnalisées** (Counter + Timer Micrometer) et d’un filtre de journalisation des requêtes (`LoggingConfig`).
-- **Cible Prometheus `app:8080`** dans Docker (et non `host.docker.internal`) ; **source Grafana `http://prometheus:9090`** (et non `localhost`, qui désignerait le conteneur Grafana lui-même).
-- **`rule_files` ajouté** dans `prometheus.yml` : sans cela, `alerts.yml` n’est jamais chargé.
-- Tag **`application`** sur toutes les métriques et histogrammes HTTP activés (p95, dashboard 4701).
-- `version: '3.8'` supprimé (obsolète) ; versions d’images **épinglées** (pas de `latest`).
-- Provisioning Grafana (datasource + dashboard) : tout est prêt au démarrage, reproductible.
-- Rotation des logs (10 Mo / 7 jours) et exclusion de `/actuator` des logs de requêtes (scrape toutes les 5 s).
+## ScreenShots
+<img width="203" height="167" alt="Capture d&#39;écran 2026-12-19 015338" src="https://github.com/user-attachments/assets/dc6a8f0b-ff8f-4b78-9d37-f4eb846c54ce" />
+<img width="202" height="177" alt="Capture d&#39;écran 2026-12-19 015353" src="https://github.com/user-attachments/assets/f782d2f5-3f6b-4f7d-adb3-0335f56a8db1" />
+<img width="480" height="314" alt="Capture d&#39;écran 2026-12-19 015413" src="https://github.com/user-attachments/assets/0d684598-52d8-4233-a57a-7b21ec8ded56" />
+
